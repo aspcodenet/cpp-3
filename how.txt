@@ -1,0 +1,13 @@
+conan profile detect --force
+sed -i 's/compiler.cppstd=gnu17/compiler.cppstd=20/g' /home/vscode/.conan2/profiles/default
+
+cmake --preset conan-release
+
+
+// The file conanfile.txt contains all dependenciwes
+// we add new dependecies to  that file
+conan install . --output-folder=build --build=missing
+// we add it to cmakefiles
+
+cmake --build build/build/Release
+build/build/Release/crypto_app
